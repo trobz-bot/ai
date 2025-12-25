@@ -3,10 +3,9 @@
 
 from unittest import mock
 
-from odoo_test_helper import FakeModelLoader
-
 from odoo.fields import Domain
 from odoo.exceptions import ValidationError
+from odoo.orm.model_classes import add_to_registry
 from odoo.tests import Form, TransactionCase, new_test_user
 
 from .common import TrackingDisabledMixin
@@ -16,12 +15,12 @@ class TestBridge(TrackingDisabledMixin, TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        # Load fake models ->/
-        cls.loader = FakeModelLoader(cls.env, cls.__module__)
-        cls.loader.backup_registry()
         from .fake_models import BridgeTest
 
-        cls.loader.update_registry((BridgeTest,))
+        add_to_registry(cls.registry, BridgeTest)
+        cls.registry._setup_models__(cls.env.cr, ["bridge.test"])
+        cls.registry.init_models(cls.env.cr, ["bridge.test"], {"models_to_check": True})
+        cls.addClassCleanup(cls.registry.__delitem__, "bridge.test")
 
         cls.bridge = cls.env["ai.bridge"].create(
             {
@@ -52,11 +51,6 @@ class TestBridge(TrackingDisabledMixin, TransactionCase):
                 "perm_unlink": True,
             }
         )
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.loader.restore_registry()
-        super().tearDownClass()
 
     def test_bridge_creation_user(self):
         self.bridge.write({"usage": "ai_thread_create"})
