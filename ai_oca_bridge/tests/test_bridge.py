@@ -174,7 +174,7 @@ class TestBridge(TransactionCase):
         self.assertTrue(execution.error)
 
     def test_bridge_unactive(self):
-        self.bridge.toggle_active()
+        self.bridge.action_archive()
         self.assertFalse(
             self.env["ai.bridge.execution"].search(
                 Domain("ai_bridge_id", "=", self.bridge.id)
