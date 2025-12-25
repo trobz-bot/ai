@@ -3,8 +3,7 @@
 
 from unittest import mock
 
-from werkzeug import urls
-
+from odoo.tools import urls
 from odoo.tests.common import HttpCase, tagged
 
 
@@ -106,7 +105,7 @@ class TestAsyncConnection(HttpCase):
         execution.expiration_date = "2020-01-01 00:00:00"
         token = execution._generate_token()
         result = self.opener.post(
-            urls.url_join(
+            urls.urljoin(
                 execution.get_base_url(), f"/ai/response/{execution.id}/{token}"
             ),
             json={"body": "Test response"},
