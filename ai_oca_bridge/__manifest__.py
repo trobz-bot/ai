@@ -12,7 +12,11 @@
     "website": "https://github.com/OCA/ai",
     "category": "AI",
     "development_status": "Beta",
-    "depends": ["mail"],
+    "depends": [
+        "base",
+        "mail",
+        "web",
+    ],
     "data": [
         "data/ir_module_category.xml",
         "security/ir.model.access.csv",
@@ -32,4 +36,5 @@
         ],
     },
     "application": True,
+    "installable": True,
 }

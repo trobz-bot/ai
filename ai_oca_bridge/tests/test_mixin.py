@@ -3,8 +3,8 @@
 
 from unittest import mock
 
-from odoo.fields import Domain
 from odoo.exceptions import ValidationError
+from odoo.fields import Domain
 from odoo.orm.model_classes import add_to_registry
 from odoo.tests import Form, TransactionCase, new_test_user
 

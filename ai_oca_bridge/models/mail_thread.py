@@ -23,10 +23,7 @@ class MailThread(models.AbstractModel):
     def _get_ai_bridge_info(self):
         self.ensure_one()
         model_id = (
-            self.env["ir.model"]
-            .sudo()
-            .search(Domain("model", "=", self._name))
-            .id
+            self.env["ir.model"].sudo().search(Domain("model", "=", self._name)).id
         )
         return (
             self.env["ai.bridge"]

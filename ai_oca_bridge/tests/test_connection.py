@@ -3,8 +3,8 @@
 
 from unittest import mock
 
-from odoo.tools import urls
 from odoo.tests.common import HttpCase, tagged
+from odoo.tools import urls
 
 from .common import TrackingDisabledMixin
 
