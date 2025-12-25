@@ -9,8 +9,10 @@ from odoo.fields import Domain
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user
 
+from .common import TrackingDisabledMixin
 
-class TestBridge(TransactionCase):
+
+class TestBridge(TrackingDisabledMixin, TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

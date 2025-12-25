@@ -7,8 +7,10 @@ from unittest import mock
 from odoo.fields import Domain
 from odoo.tests.common import TransactionCase
 
+from .common import TrackingDisabledMixin
 
-class TestBridge(TransactionCase):
+
+class TestBridge(TrackingDisabledMixin, TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

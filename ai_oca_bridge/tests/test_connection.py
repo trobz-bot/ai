@@ -6,9 +6,11 @@ from unittest import mock
 from odoo.tools import urls
 from odoo.tests.common import HttpCase, tagged
 
+from .common import TrackingDisabledMixin
+
 
 @tagged("post_install", "-at_install")
-class TestAsyncConnection(HttpCase):
+class TestAsyncConnection(TrackingDisabledMixin, HttpCase):
     def setUp(self):
         super().setUp()
         self.bridge = self.env["ai.bridge"].create(
