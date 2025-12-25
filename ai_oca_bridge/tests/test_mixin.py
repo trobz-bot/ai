@@ -5,6 +5,7 @@ from unittest import mock
 
 from odoo_test_helper import FakeModelLoader
 
+from odoo.fields import Domain
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user
 
@@ -60,7 +61,7 @@ class TestBridge(TransactionCase):
         self.assertEqual(
             0,
             self.env["ai.bridge.execution"].search_count(
-                [("ai_bridge_id", "=", self.bridge.id)]
+                Domain("ai_bridge_id", "=", self.bridge.id)
             ),
         )
         with self.with_user("bridge_user"), mock.patch("requests.post") as mock_post:
@@ -72,7 +73,7 @@ class TestBridge(TransactionCase):
         self.assertEqual(
             1,
             self.env["ai.bridge.execution"].search_count(
-                [("ai_bridge_id", "=", self.bridge.id)]
+                Domain("ai_bridge_id", "=", self.bridge.id)
             ),
         )
 
@@ -81,7 +82,7 @@ class TestBridge(TransactionCase):
         self.assertEqual(
             0,
             self.env["ai.bridge.execution"].search_count(
-                [("ai_bridge_id", "=", self.bridge.id)]
+                Domain("ai_bridge_id", "=", self.bridge.id)
             ),
         )
         with (
@@ -96,7 +97,7 @@ class TestBridge(TransactionCase):
         self.assertEqual(
             1,
             self.env["ai.bridge.execution"].search_count(
-                [("ai_bridge_id", "=", self.bridge.id)]
+                Domain("ai_bridge_id", "=", self.bridge.id)
             ),
         )
 
@@ -108,7 +109,7 @@ class TestBridge(TransactionCase):
             self.assertEqual(
                 0,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             # Create a test record
@@ -116,7 +117,7 @@ class TestBridge(TransactionCase):
             self.assertEqual(
                 1,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             mock_post.assert_called_once()
@@ -124,14 +125,14 @@ class TestBridge(TransactionCase):
             self.assertEqual(
                 1,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             record.unlink()
             self.assertEqual(
                 1,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             mock_post.assert_called_once()
@@ -144,7 +145,7 @@ class TestBridge(TransactionCase):
             self.assertEqual(
                 0,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             # Create a test record
@@ -152,21 +153,21 @@ class TestBridge(TransactionCase):
             self.assertEqual(
                 0,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             record.write({"name": "Updated Record"})
             self.assertEqual(
                 1,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             record.unlink()
             self.assertEqual(
                 1,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             mock_post.assert_called_once()
@@ -182,7 +183,7 @@ class TestBridge(TransactionCase):
             self.assertEqual(
                 0,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             # Create a test record
@@ -190,21 +191,21 @@ class TestBridge(TransactionCase):
             self.assertEqual(
                 0,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             record.write({"name": "Updated Record"})
             self.assertEqual(
                 0,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             record.unlink()
             self.assertEqual(
                 1,
                 self.env["ai.bridge.execution"].search_count(
-                    [("ai_bridge_id", "=", self.bridge.id)]
+                    Domain("ai_bridge_id", "=", self.bridge.id)
                 ),
             )
             mock_post.assert_called_once()
@@ -257,13 +258,13 @@ class TestBridge(TransactionCase):
         self.bridge.write({"usage": "ai_thread_unlink", "payload_type": "none"})
         empty_records = self.env["bridge.test"].browse([])
         initial_count = self.env["ai.bridge.execution"].search_count(
-            [("ai_bridge_id", "=", self.bridge.id)]
+            Domain("ai_bridge_id", "=", self.bridge.id)
         )
         result = empty_records._prepare_execution_ai_bridges_unlink(empty_records)
         self.assertEqual(len(result), 0)
         self.assertEqual(result._name, "ai.bridge.execution")
         final_count = self.env["ai.bridge.execution"].search_count(
-            [("ai_bridge_id", "=", self.bridge.id)]
+            Domain("ai_bridge_id", "=", self.bridge.id)
         )
         self.assertEqual(initial_count, final_count)
 
@@ -278,6 +279,6 @@ class TestBridge(TransactionCase):
             )
             mock_post.assert_not_called()
             execution_count = self.env["ai.bridge.execution"].search_count(
-                [("ai_bridge_id", "=", self.bridge.id)]
+                Domain("ai_bridge_id", "=", self.bridge.id)
             )
             self.assertEqual(execution_count, 0)

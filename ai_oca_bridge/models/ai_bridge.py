@@ -7,6 +7,7 @@ import logging
 from datetime import date, datetime
 
 from odoo import _, api, fields, models
+from odoo.fields import Domain
 from odoo.tools.safe_eval import safe_eval
 
 _logger = logging.getLogger(__name__)
@@ -242,10 +243,11 @@ class AiBridge(models.Model):
     def _enabled_for(self, record):
         """Check if the bridge is enabled for the given record."""
         self.ensure_one()
-        domain = safe_eval(self.domain)
+        domain_list = safe_eval(self.domain or "[]")
+        domain = Domain(domain_list)
         if self.group_ids and not self.env.user.group_ids & self.group_ids:
             return False
-        if domain:
+        if domain_list:
             return bool(record.filtered_domain(domain))
         return True
 
