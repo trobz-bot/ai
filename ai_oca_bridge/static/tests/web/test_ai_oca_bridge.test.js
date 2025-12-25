@@ -18,11 +18,23 @@ defineBaseAIModels();
 
 test("AI Notification", async () => {
     const pyEnv = await startServer();
+    const aiBridgeNotificationId = pyEnv["ai.bridge"].create({
+        name: "AI 1",
+        result_type: "notification",
+    });
+    const aiBridgeActionId = pyEnv["ai.bridge"].create({
+        name: "AI 2",
+        result_type: "action",
+    });
     const partnerId = pyEnv["res.partner"].create({
         name: "Awesome partner",
         ai_bridge_info: [
-            {id: 1, name: "AI 1", description: "test1 description"},
-            {id: 2, name: "AI 2"},
+            {
+                id: aiBridgeNotificationId,
+                name: "AI 1",
+                description: "test1 description",
+            },
+            {id: aiBridgeActionId, name: "AI 2"},
         ],
     });
     await mountView({
@@ -56,11 +68,23 @@ test("AI Notification", async () => {
 
 test("AI Action", async () => {
     const pyEnv = await startServer();
+    const aiBridgeNotificationId = pyEnv["ai.bridge"].create({
+        name: "AI 1",
+        result_type: "notification",
+    });
+    const aiBridgeActionId = pyEnv["ai.bridge"].create({
+        name: "AI 2",
+        result_type: "action",
+    });
     const partnerId = pyEnv["res.partner"].create({
         name: "Awesome partner",
         ai_bridge_info: [
-            {id: 1, name: "AI 1", description: "test1 description"},
-            {id: 2, name: "AI 2"},
+            {
+                id: aiBridgeNotificationId,
+                name: "AI 1",
+                description: "test1 description",
+            },
+            {id: aiBridgeActionId, name: "AI 2"},
         ],
     });
     await mountView({
