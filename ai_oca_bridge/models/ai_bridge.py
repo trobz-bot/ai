@@ -203,7 +203,7 @@ class AiBridge(models.Model):
     def execute_ai_bridge(self, res_model, res_id):
         self.ensure_one()
         if not self.active or (
-            self.group_ids and not self.env.user.groups_id & self.group_ids
+            self.group_ids and not self.env.user.group_ids & self.group_ids
         ):
             return {
                 "body": _("%s is not active.", self.name),
@@ -243,7 +243,7 @@ class AiBridge(models.Model):
         """Check if the bridge is enabled for the given record."""
         self.ensure_one()
         domain = safe_eval(self.domain)
-        if self.group_ids and not self.env.user.groups_id & self.group_ids:
+        if self.group_ids and not self.env.user.group_ids & self.group_ids:
             return False
         if domain:
             return bool(record.filtered_domain(domain))

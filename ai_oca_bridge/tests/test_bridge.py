@@ -219,7 +219,7 @@ class TestBridge(TransactionCase):
         self.assertNotIn(
             self.bridge.id, [bridge["id"] for bridge in self.partner.ai_bridge_info]
         )
-        self.env.user.groups_id |= self.group
+        self.env.user.group_ids |= self.group
         self.partner.invalidate_recordset()
         self.assertIn(
             self.bridge.id, [bridge["id"] for bridge in self.partner.ai_bridge_info]
