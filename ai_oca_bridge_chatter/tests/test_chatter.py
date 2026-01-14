@@ -3,6 +3,7 @@
 
 from unittest import mock
 
+from odoo.fields import Domain
 from odoo.tests import common, new_test_user
 
 
@@ -68,31 +69,26 @@ class TestChatter(common.TransactionCase):
         self.assertEqual("offline", self.user.im_status)
 
         partners_online = self.env["res.partner"].search(
-            [
-                ("id", "in", [self.ai_user.partner_id.id, self.user.partner_id.id]),
-                ("im_status", "=", "online"),
-            ]
+            Domain("id", "in", [self.ai_user.partner_id.id, self.user.partner_id.id])
+            & Domain("im_status", "=", "online")
         )
         self.assertSetEqual(set(partners_online.ids), {self.ai_user.partner_id.id})
 
         partners_not_online = self.env["res.partner"].search(
-            [
-                ("id", "in", [self.ai_user.partner_id.id, self.user.partner_id.id]),
-                ("im_status", "!=", "online"),
-            ]
+            Domain("id", "in", [self.ai_user.partner_id.id, self.user.partner_id.id])
+            & Domain("im_status", "!=", "online")
         )
         self.assertSetEqual(set(partners_not_online.ids), {self.user.partner_id.id})
 
         users_online = self.env["res.users"].search(
-            [("id", "in", [self.ai_user.id, self.user.id]), ("im_status", "=", "online")]
+            Domain("id", "in", [self.ai_user.id, self.user.id])
+            & Domain("im_status", "=", "online")
         )
         self.assertSetEqual(set(users_online.ids), {self.ai_user.id})
 
         users_not_online = self.env["res.users"].search(
-            [
-                ("id", "in", [self.ai_user.id, self.user.id]),
-                ("im_status", "!=", "online"),
-            ]
+            Domain("id", "in", [self.ai_user.id, self.user.id])
+            & Domain("im_status", "!=", "online")
         )
         self.assertSetEqual(set(users_not_online.ids), {self.user.id})
 
@@ -100,7 +96,8 @@ class TestChatter(common.TransactionCase):
         """Answer is direct in this case"""
         self.assertFalse(
             self.env["mail.message"].search(
-                [("res_id", "=", self.chat.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.chat.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
         with mock.patch("requests.post") as mock_post:
@@ -114,7 +111,8 @@ class TestChatter(common.TransactionCase):
         self.assertEqual(
             2,
             self.env["mail.message"].search_count(
-                [("res_id", "=", self.chat.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.chat.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
 
@@ -122,7 +120,8 @@ class TestChatter(common.TransactionCase):
         """No AI bridge should be called when the user is not callend in the channel"""
         self.assertFalse(
             self.env["mail.message"].search(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
         with mock.patch("requests.post") as mock_post:
@@ -136,7 +135,8 @@ class TestChatter(common.TransactionCase):
         self.assertEqual(
             1,
             self.env["mail.message"].search_count(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
 
@@ -144,7 +144,8 @@ class TestChatter(common.TransactionCase):
         """Test that AI answers only if they are called in channels"""
         self.assertFalse(
             self.env["mail.message"].search(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
         with mock.patch("requests.post") as mock_post:
@@ -159,7 +160,8 @@ class TestChatter(common.TransactionCase):
         self.assertEqual(
             2,
             self.env["mail.message"].search_count(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
 
@@ -168,7 +170,8 @@ class TestChatter(common.TransactionCase):
         in the channel at the same time"""
         self.assertFalse(
             self.env["mail.message"].search(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
         self.user.ai_bridge_id = self.bridge
@@ -184,7 +187,8 @@ class TestChatter(common.TransactionCase):
         self.assertEqual(
             3,
             self.env["mail.message"].search_count(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
 
@@ -192,7 +196,8 @@ class TestChatter(common.TransactionCase):
         """Test that AI does not answer to AI messages"""
         self.assertFalse(
             self.env["mail.message"].search(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )
         self.user.ai_bridge_id = self.bridge
@@ -208,6 +213,7 @@ class TestChatter(common.TransactionCase):
         self.assertEqual(
             1,
             self.env["mail.message"].search_count(
-                [("res_id", "=", self.channel.id), ("model", "=", "discuss.channel")]
+                Domain("res_id", "=", self.channel.id)
+                & Domain("model", "=", "discuss.channel")
             ),
         )

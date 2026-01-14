@@ -2,14 +2,14 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import fields, models
-from odoo.osv.expression import Domain
+from odoo.fields import Domain
 
 
 class ResUsers(models.Model):
     _inherit = "res.users"
 
     ai_bridge_id = fields.Many2one(
-        "ai.bridge", string="AI Bridge", domain=[("usage", "=", "chatter")]
+        "ai.bridge", string="AI Bridge", domain=Domain("usage", "=", "chatter")
     )
 
     def _compute_im_status(self):

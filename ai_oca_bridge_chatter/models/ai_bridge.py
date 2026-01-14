@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import _, fields, models
+from odoo.fields import Domain
 
 
 class AiBridge(models.Model):
@@ -16,7 +17,7 @@ class AiBridge(models.Model):
 
     def _prepare_payload_chatter(self, record=None, **kwargs):
         if not record:
-            record = self.env["mail.message"].search([], limit=1)
+            record = self.env["mail.message"].search(Domain([]), limit=1)
         if record._name != "mail.message":
             raise ValueError(_("The record must be a mail.message instance."))
         return {

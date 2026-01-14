@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import _, fields, models
+from odoo.fields import Domain
 
 
 class AiBridgeExecution(models.Model):
@@ -28,10 +29,8 @@ class AiBridgeExecution(models.Model):
                 self.env["discuss.channel.member"]
                 .sudo()
                 .search(
-                    [
-                        ("partner_id", "=", self.chatter_user_id.partner_id.id),
-                        ("channel_id", "=", self._get_channel().id),
-                    ],
+                    Domain("partner_id", "=", self.chatter_user_id.partner_id.id)
+                    & Domain("channel_id", "=", self._get_channel().id),
                     limit=1,
                 )
             )

@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import models
-from odoo.osv.expression import Domain
+from odoo.fields import Domain
 
 
 class ResPartner(models.Model):
