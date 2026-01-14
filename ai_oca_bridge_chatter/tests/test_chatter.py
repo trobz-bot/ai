@@ -67,6 +67,35 @@ class TestChatter(common.TransactionCase):
         self.assertEqual("online", self.ai_user.im_status)
         self.assertEqual("offline", self.user.im_status)
 
+        partners_online = self.env["res.partner"].search(
+            [
+                ("id", "in", [self.ai_user.partner_id.id, self.user.partner_id.id]),
+                ("im_status", "=", "online"),
+            ]
+        )
+        self.assertSetEqual(set(partners_online.ids), {self.ai_user.partner_id.id})
+
+        partners_not_online = self.env["res.partner"].search(
+            [
+                ("id", "in", [self.ai_user.partner_id.id, self.user.partner_id.id]),
+                ("im_status", "!=", "online"),
+            ]
+        )
+        self.assertSetEqual(set(partners_not_online.ids), {self.user.partner_id.id})
+
+        users_online = self.env["res.users"].search(
+            [("id", "in", [self.ai_user.id, self.user.id]), ("im_status", "=", "online")]
+        )
+        self.assertSetEqual(set(users_online.ids), {self.ai_user.id})
+
+        users_not_online = self.env["res.users"].search(
+            [
+                ("id", "in", [self.ai_user.id, self.user.id]),
+                ("im_status", "!=", "online"),
+            ]
+        )
+        self.assertSetEqual(set(users_not_online.ids), {self.user.id})
+
     def test_chat(self):
         """Answer is direct in this case"""
         self.assertFalse(
