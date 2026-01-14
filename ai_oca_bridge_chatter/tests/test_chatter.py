@@ -68,6 +68,30 @@ class TestChatter(common.TransactionCase):
             }
         )
 
+    def test_prepare_payload_chatter(self):
+        message = self.env["mail.message"].create(
+            {
+                "model": "discuss.channel",
+                "res_id": self.channel.id,
+                "body": "Payload body",
+                "message_type": "comment",
+                "author_id": self.user.partner_id.id,
+                "subject": "Payload subject",
+            }
+        )
+
+        payload = self.bridge._prepare_payload_chatter(record=message)
+
+        self.assertEqual(payload["message"]["res_id"], self.channel.id)
+        self.assertEqual(payload["message"]["model"], "discuss.channel")
+        self.assertEqual(payload["message"]["body"], "Payload body")
+        self.assertEqual(payload["message"]["author_id"], self.user.partner_id.id)
+        self.assertEqual(payload["message"]["author_name"], self.user.partner_id.name)
+        self.assertEqual(payload["message"]["subject"], "Payload subject")
+        self.assertEqual(payload["message"]["attachment_ids"], [])
+        self.assertFalse(payload["message"]["parent_id"])
+        self.assertIsInstance(payload["message"]["date"], str)
+
     def test_user_status(self):
         self.assertEqual("online", self.ai_user.partner_id.im_status)
         self.assertEqual("offline", self.user.partner_id.im_status)
