@@ -10,10 +10,12 @@
     "website": "https://github.com/OCA/ai",
     "depends": [
         "ai_oca_bridge",
+        "mail",
     ],
     "data": [
         "views/res_users.xml",
         "views/ai_bridge.xml",
     ],
     "demo": [],
+    "installable": True,
 }
