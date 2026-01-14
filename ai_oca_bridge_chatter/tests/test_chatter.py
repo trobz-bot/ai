@@ -11,7 +11,13 @@ class TestChatter(common.TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env = cls.env(context=dict(cls.env.context, mail_create_nosubscribe=True))
+        cls.env = cls.env(
+            context=dict(
+                cls.env.context,
+                mail_create_nosubscribe=True,
+                tracking_disable=True,
+            )
+        )
         cls.bridge = cls.env["ai.bridge"].create(
             {
                 "name": "Test Bridge",
